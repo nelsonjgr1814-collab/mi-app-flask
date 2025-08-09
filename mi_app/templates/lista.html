@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Lista de Usuarios Registrados</h1>
+    </header>
+
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for id, nombre, edad in registros %}
+                <tr>
+                    <td>{{ id }}</td>
+                    <td>{{ nombre }}</td>
+                    <td>{{ edad }}</td>
+                    <td>
+                        <a href="/editar/{{ id }}" class="btn editar">Editar</a>
+                        <a href="/eliminar/{{ id }}" class="btn eliminar" onclick="return confirm('¿Seguro que quieres eliminar este registro?')">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <br>
+        <a href="/">Volver al inicio</a>
+    </main>
+</body>
+</html>

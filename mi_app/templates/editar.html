@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Usuario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Editar Usuario</h1>
+    </header>
+
+    <main>
+        <form method="POST">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" value="{{ usuario[0] }}" required>
+
+            <label for="edad">Edad:</label>
+            <input type="number" id="edad" name="edad" value="{{ usuario[1] }}" required>
+
+            <button type="submit">Guardar Cambios</button>
+        </form>
+        <br>
+        <a href="/lista">Cancelar</a>
+    </main>
+</body>
+</html>
